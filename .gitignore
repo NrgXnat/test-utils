@@ -1,0 +1,8 @@
+.idea
+*.iml
+*.log
+/data
+/out
+projectList.txt
+/export
+/target
