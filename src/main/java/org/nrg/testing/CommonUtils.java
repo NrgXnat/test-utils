@@ -4,10 +4,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.time.StopWatch;
 
 import java.text.SimpleDateFormat;
-import java.util.Collections;
-import java.util.Date;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
 
 @SuppressWarnings("unused")
 public class CommonUtils {
@@ -67,6 +64,15 @@ public class CommonUtils {
 
     public static <T> T last(T[] input) {
         return input[input.length - 1];
+    }
+
+    @SuppressWarnings("unchecked")
+    public static <T> Collection<T> ofType(Collection<? super T> superList, Class<T> type) {
+        final List<T> sublist = new ArrayList<>();
+        for (Object o : superList) {
+            if (type.isInstance(o)) sublist.add((T)o);
+        }
+        return sublist;
     }
 
 }
