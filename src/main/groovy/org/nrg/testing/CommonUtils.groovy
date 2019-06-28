@@ -24,6 +24,10 @@ class CommonUtils {
         new SimpleDateFormat(format).format(new Date())
     }
 
+    static String replaceEach(String base, Map<String, String> replacements) {
+        StringUtils.replaceEach(base, replacements.keySet() as String[], replacements.values() as String[])
+    }
+
     /**
      * Use VERY sparingly (although there certainly are legitimate uses, like when you know XNAT takes X time to do something)
      * @param millis time to wait, in milliseconds
