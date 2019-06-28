@@ -52,11 +52,6 @@ class CommonUtils {
         stopWatch.getTime() / 1000.0 > timeout
     }
 
-    @Deprecated
-    static <T> T last(T[] input) {
-        return input[input.length - 1]
-    }
-
     static <T> Collection<T> ofType(Collection<? super T> superList, Class<T> type) {
         superList.findAll { entry ->
             type.isInstance(entry)
