@@ -7,7 +7,7 @@ import org.apache.commons.io.filefilter.TrueFileFilter
 class FileIOUtils {
 
     static String readFile(String filePath) {
-        readFile(new File(filePath))
+        new File(filePath).text
     }
 
     static String readFile(File file) {
@@ -20,6 +20,10 @@ class FileIOUtils {
 
     static String calculateMD5(File file) {
         DigestUtils.md5Hex(new FileInputStream(file))
+    }
+
+    static File loadTestResource(String fileName) {
+        new File(getClass().getResource("/${fileName}").toURI())
     }
 
 }

@@ -2,11 +2,10 @@ package org.nrg.testing
 
 import org.testng.annotations.Test
 
-import static org.nrg.testing.CommonUtils.formatUrl
-import static org.nrg.testing.CommonUtils.ofType
+import static CommonStringUtils.*
 import static org.testng.AssertJUnit.assertEquals
 
-class TestCommonUtils {
+class TestCommonStringUtils {
 
     @Test
     void testFormatUrl() {
@@ -22,16 +21,15 @@ class TestCommonUtils {
     }
 
     @Test
-    void testOfType() {
-        assertEquals(
-                [1, 2, 3],
-                ofType([1, 1.5, 2, 2.5, 3, 3.5], Integer)
-        )
+    void testReplaceEach() {
+        assertEquals('CLAUDINE', replaceEach('louie', ['ie' : 'INE', 'lou' : 'CLAUD']))
+        assertEquals('23345', replaceEach('12345', ['1' : '2', '2' : '3']))
+    }
 
-        assertEquals(
-                ['Claudine', 'Molly', 'Louie'],
-                ofType(['Claudine', 'Molly', 128, 'Louie'], String)
-        )
+    @Test
+    void testReplaceRecursively() {
+        assertEquals('CLAUDINE', replaceRecursively('louie', ['ie' : 'INE', 'lou' : 'CLAUD']))
+        assertEquals('33345', replaceRecursively('12345', ['1' : '2', '2' : '3']))
     }
 
 }

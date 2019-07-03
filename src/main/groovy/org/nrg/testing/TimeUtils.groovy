@@ -1,31 +1,23 @@
 package org.nrg.testing
 
-import org.apache.commons.lang3.StringUtils
 import org.apache.commons.lang3.time.StopWatch
 
 import java.text.SimpleDateFormat
 
-@SuppressWarnings('unused')
-class CommonUtils {
+class TimeUtils {
 
-    private static final String TIMESTAMP_FORMATTER = 'yyyyMMdd_HHmmss"'
-
-    static String formatUrl(Object... components) {
-        components.collect { component ->
-            StringUtils.strip(component.toString(), '/')
-        }.join('/')
-    }
+    public static final String TIMESTAMP_FORMATTER = 'yyyyMMdd_HHmmss'
 
     static String getTimestamp() {
         getTimestamp(TIMESTAMP_FORMATTER)
     }
 
     static String getTimestamp(String format) {
-        new SimpleDateFormat(format).format(new Date())
+        getTimestamp(format, new Date())
     }
 
-    static String replaceEach(String base, Map<String, String> replacements) {
-        StringUtils.replaceEach(base, replacements.keySet() as String[], replacements.values() as String[])
+    static String getTimestamp(String format, Date date) {
+        new SimpleDateFormat(format).format(date)
     }
 
     /**
@@ -50,12 +42,6 @@ class CommonUtils {
 
     static boolean maxTimeReached(StopWatch stopWatch, int timeout) {
         stopWatch.getTime() / 1000.0 > timeout
-    }
-
-    static <T> Collection<T> ofType(Collection<? super T> superList, Class<T> type) {
-        superList.findAll { entry ->
-            type.isInstance(entry)
-        } as Collection<T>
     }
 
 }
