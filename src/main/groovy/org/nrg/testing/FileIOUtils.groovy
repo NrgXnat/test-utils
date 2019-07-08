@@ -22,7 +22,7 @@ class FileIOUtils {
         DigestUtils.md5Hex(new FileInputStream(file))
     }
 
-    static File loadTestResource(String fileName) {
+    static File loadResource(String fileName) {
         new File(getClass().getResource("/${fileName}").toURI())
     }
 
