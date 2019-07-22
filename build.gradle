@@ -49,6 +49,7 @@ dependencies {
     compile('commons-io:commons-io')
     compile('com.jayway.restassured:rest-assured')
     compile('org.testng:testng')
+    compile('org.dcm4che.tool:dcm4che-tool-storescu')
 }
 
 test {

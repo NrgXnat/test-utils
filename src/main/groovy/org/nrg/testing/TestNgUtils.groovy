@@ -1,6 +1,7 @@
 package org.nrg.testing
 
 import org.apache.commons.lang3.StringUtils
+import org.testng.IMethodInstance
 import org.testng.ITestNGMethod
 import org.testng.ITestResult
 import org.testng.SkipException
@@ -11,8 +12,20 @@ import static org.testng.AssertJUnit.*
 
 class TestNgUtils {
 
+    static String getTestName(ITestNGMethod method) {
+        method.methodName
+    }
+
+    static Class getTestClass(ITestNGMethod method) {
+        method.realClass
+    }
+
+    static String getTestClassName(ITestNGMethod method) {
+        getTestClass(method).simpleName
+    }
+
     static String getTestName(ITestResult result) {
-        result.method.methodName
+        getTestName(result.method)
     }
 
     static Class getTestClass(ITestResult result) {
@@ -23,16 +36,12 @@ class TestNgUtils {
         getTestClass(result).simpleName
     }
 
-    static String getTestName(ITestNGMethod method) {
-        method.methodName
+    static Class getTestClass(IMethodInstance instance) {
+        getTestClass(instance.method)
     }
 
-    static Class getTestClass(ITestNGMethod method) {
-        method.realClass
-    }
-
-    static String getTestClassName(ITestNGMethod method) {
-        getTestClass(method).getSimpleName()
+    static String getTestName(IMethodInstance instance) {
+        getTestName(instance.method)
     }
 
     static boolean testFailed(ITestResult result) {
