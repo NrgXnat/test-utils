@@ -9,12 +9,12 @@ class CollectionUtils {
     }
 
     /**
-     * If collection is not already a list, it is first converted to one. Duplicates are *NOT* filtered out from the resulting list before building all of the subsets of size 2 from the list [entries in some Tuple2 objects may be equal]
+     * If collection is not already a list, it is first converted to one. If the list contains duplicate entries a, b, then subset (a, b) will not be formed. Duplicates are detected by delegating to Groovy's .unique(...) method
      * @param collection Collection<T> object to build subsets of size 2
      * @return           List<Tuple2<T, T>> object containing list of subsets
      */
     static <T> List<Tuple2<T, T>> subsetsOfSize2(Collection<T> collection) {
-        final List<T> asList = (collection instanceof List) ? collection : collection.toList()
+        final List<T> asList = ((collection instanceof List) ? collection : collection.toList()).unique(false)
         final List<Tuple2<T, T>> subsets = []
         (0 ..< asList.size()).each { i ->
             ((i + 1) ..< asList.size()).each { j ->

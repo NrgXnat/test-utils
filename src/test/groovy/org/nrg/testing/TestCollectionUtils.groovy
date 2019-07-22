@@ -29,13 +29,18 @@ class TestCollectionUtils {
         )
 
         assertEquals(
-                [new Tuple2('1', '1')],
+                [],
                 subsetsOfSize2(['1', '1'])
         )
 
         assertEquals(
                 [new Tuple2('1', '2')],
                 subsetsOfSize2(['1', '2'])
+        )
+
+        assertEquals(
+                [new Tuple2('a', 'b')],
+                subsetsOfSize2(['a', 'b', 'a', 'b'])
         )
 
         assertEquals(
