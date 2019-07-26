@@ -65,7 +65,7 @@ class FileIOUtils {
         getClass().getResourceAsStream(formatResourceName(fileName))
     }
 
-    static File unzip(File targetParentDirectory, File zip, boolean includeZipNameInPath) throws UnsupportedOperationException, ZipException {
+    static File unzip(File targetParentDirectory, File zip, boolean includeZipNameInPath = false) throws UnsupportedOperationException, ZipException {
         if (targetParentDirectory.isDirectory()) {
             final File actualTarget = (includeZipNameInPath) ? targetParentDirectory.toPath().resolve(zip.name[0 ..< -4]).toFile() : targetParentDirectory
             new ZipFile(zip).extractAll(actualTarget.toString())
