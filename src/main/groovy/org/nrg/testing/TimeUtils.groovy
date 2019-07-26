@@ -41,7 +41,7 @@ class TimeUtils {
     }
 
     static boolean maxTimeReached(StopWatch stopWatch, int timeout) {
-        stopWatch.getTime() / 1000.0 > timeout
+        stopWatch.time / 1000.0 > timeout
     }
 
 }

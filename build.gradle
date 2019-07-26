@@ -47,6 +47,7 @@ dependencies {
     compile('org.codehaus.groovy:groovy-all')
     compile('org.apache.commons:commons-lang3')
     compile('commons-io:commons-io')
+    compile('commons-net:commons-net')
     compile('com.jayway.restassured:rest-assured')
     compile('org.testng:testng')
     compile('org.dcm4che.tool:dcm4che-tool-storescu')
