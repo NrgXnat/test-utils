@@ -1,5 +1,7 @@
 package org.nrg.testing
 
+import net.lingala.zip4j.core.ZipFile
+import net.lingala.zip4j.exception.ZipException
 import org.apache.commons.codec.digest.DigestUtils
 import org.apache.commons.io.FileUtils
 import org.apache.commons.io.filefilter.TrueFileFilter
@@ -61,6 +63,16 @@ class FileIOUtils {
 
     static InputStream loadResourceAsStream(String fileName) {
         getClass().getResourceAsStream(formatResourceName(fileName))
+    }
+
+    static File unzip(File targetParentDirectory, File zip, boolean includeZipNameInPath) throws UnsupportedOperationException, ZipException {
+        if (targetParentDirectory.isDirectory()) {
+            final File actualTarget = (includeZipNameInPath) ? targetParentDirectory.toPath().resolve(zip.name[0 ..< -4]).toFile() : targetParentDirectory
+            new ZipFile(zip).extractAll(actualTarget.toString())
+            actualTarget
+        } else {
+            throw new UnsupportedOperationException('Second parameter must be a directory to contain the decompressed archive.')
+        }
     }
 
     private static String formatResourceName(String fileName) {
