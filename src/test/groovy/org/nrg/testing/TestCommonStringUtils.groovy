@@ -32,4 +32,12 @@ class TestCommonStringUtils {
         assertEquals('33345', replaceRecursively('12345', ['1' : '2', '2' : '3']))
     }
 
+    @Test
+    void testStripEnclosingBrackets() {
+        assertEquals('Failed', stripEnclosingBrackets('[Failed]'))
+        assertEquals('Passed', stripEnclosingBrackets('Passed]'))
+        assertEquals('Passed', stripEnclosingBrackets('[[Passed]]'))
+        assertEquals('x -> xi[1] + 3', stripEnclosingBrackets('[x -> xi[1] + 3]'))
+    }
+
 }
