@@ -4,6 +4,8 @@ import org.testng.annotations.Test
 
 import static CommonStringUtils.*
 import static org.testng.AssertJUnit.assertEquals
+import static org.testng.AssertJUnit.assertFalse
+import static org.testng.AssertJUnit.assertTrue
 
 class TestCommonStringUtils {
 
@@ -38,6 +40,23 @@ class TestCommonStringUtils {
         assertEquals('Passed', stripEnclosingBrackets('Passed]'))
         assertEquals('Passed', stripEnclosingBrackets('[[Passed]]'))
         assertEquals('x -> xi[1] + 3', stripEnclosingBrackets('[x -> xi[1] + 3]'))
+    }
+
+    @Test
+    void testIsValidJson() {
+        [
+                '{"id": 123123, "keys": ["AZ8-09", "B0-123"]}',
+                '[{"id": 4, "dict": {"a": "b", "c": "d"}}]'
+        ].each { jsonString ->
+            assertTrue(isValidJson(jsonString))
+        }
+        [
+                '{id: 6}',
+                '["id": 5]',
+                'hello'
+        ].each { jsonString ->
+            assertFalse(isValidJson(jsonString))
+        }
     }
 
 }

@@ -73,4 +73,12 @@ class TestNgUtils {
         assertEquals('Binary files not equal', FileIOUtils.calculateMD5(expected), FileIOUtils.calculateMD5(actual))
     }
 
+    static void assertEqualsIgnoreSpace(String expected, String actual) {
+        assertEquals(expected.replaceAll('\\s+', ''), actual.replaceAll('\\s+', ''))
+    }
+
+    static void assertNotEquals(String expected, String actual) {
+        assertFalse("Expected strings to not be equal.\nExpected: ${expected}\nActual  : ${actual}", expected == actual)
+    }
+
 }

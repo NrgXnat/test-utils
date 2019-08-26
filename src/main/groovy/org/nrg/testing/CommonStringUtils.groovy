@@ -1,5 +1,8 @@
 package org.nrg.testing
 
+import groovy.json.JsonSlurper
+import org.testng.AssertJUnit
+
 import static org.apache.commons.lang3.StringUtils.*
 
 class CommonStringUtils {
@@ -24,6 +27,21 @@ class CommonStringUtils {
 
     static String stripEnclosingBrackets(String base) {
         stripEnd(stripStart(base, '['), ']')
+    }
+
+    static boolean isValidJson(String possibleJson) {
+        try {
+            new JsonSlurper().parseText(possibleJson) // technically this is a little more permissive than it should be. It's close enough
+            true
+        } catch (Exception ignored) {
+            false
+        }
+    }
+
+    static void assertJsonValid(String possibleJson) {
+        if (!isValidJson(possibleJson)) {
+            AssertJUnit.fail('Provided JSON is invalid.')
+        }
     }
 
 }
