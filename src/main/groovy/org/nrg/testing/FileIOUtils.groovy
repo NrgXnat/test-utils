@@ -58,7 +58,18 @@ class FileIOUtils {
     }
 
     static File loadResource(String fileName) {
-        new File(getClass().getResource(formatResourceName(fileName)).toURI())
+        final URI fileUri = getClass().getResource(formatResourceName(fileName)).toURI()
+        switch (fileUri.scheme) {
+            case 'file' :
+                return new File(fileUri)
+            case 'jar' :
+                final File temp = Files.createTempFile('temp', '').toFile()
+                temp.deleteOnExit()
+                FileUtils.copyInputStreamToFile(fileUri.toURL().openStream(), temp)
+                return temp
+            default :
+                throw new UnsupportedOperationException("Cannot read resource with scheme ${fileUri.scheme}")
+        }
     }
 
     static InputStream loadResourceAsStream(String fileName) {
