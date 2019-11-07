@@ -81,4 +81,8 @@ class TestNgUtils {
         assertFalse("Expected strings to not be equal.\nExpected: ${expected}\nActual  : ${actual}", expected == actual)
     }
 
+    static void assertCaseInsensitiveAlphabeticalOrder(List<String> list) {
+        assertEquals(CollectionUtils.sortStringsCaseInsensitively(list), list)
+    }
+
 }

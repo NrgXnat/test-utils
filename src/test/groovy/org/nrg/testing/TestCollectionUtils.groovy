@@ -2,8 +2,7 @@ package org.nrg.testing
 
 import org.testng.annotations.Test
 
-import static org.nrg.testing.CollectionUtils.ofType
-import static org.nrg.testing.CollectionUtils.subsetsOfSize2
+import static org.nrg.testing.CollectionUtils.*
 import static org.testng.AssertJUnit.assertEquals
 
 class TestCollectionUtils {
@@ -51,6 +50,14 @@ class TestCollectionUtils {
         assertEquals(
                 [new Tuple2('peach', 'blackberry'), new Tuple2('peach', 'mango'), new Tuple2('peach', 'kiwi'), new Tuple2('blackberry', 'mango'), new Tuple2('blackberry', 'kiwi'), new Tuple2('mango', 'kiwi')],
                 subsetsOfSize2(['peach', 'blackberry', 'mango', 'kiwi'])
+        )
+    }
+
+    @Test
+    void testSortStringsCaseInsensitively() {
+        assertEquals(
+                ['cd', 'du -h', 'PWD', 'ssh', 'TREE'],
+                sortStringsCaseInsensitively(['ssh', 'PWD', 'cd', 'du -h', 'TREE'])
         )
     }
 

@@ -18,10 +18,14 @@ class CollectionUtils {
         final List<Tuple2<T, T>> subsets = []
         (0 ..< asList.size()).each { i ->
             ((i + 1) ..< asList.size()).each { j ->
-                subsets << new Tuple2<>(asList[i], asList[j])
+                subsets << new Tuple2<T, T>(asList[i], asList[j])
             }
         }
         subsets
+    }
+
+    static List<String> sortStringsCaseInsensitively(List<String> strings) {
+        strings.sort(false, String.CASE_INSENSITIVE_ORDER)
     }
 
 }
