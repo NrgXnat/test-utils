@@ -54,6 +54,17 @@ class TestCollectionUtils {
     }
 
     @Test
+    void testInvert() {
+        assertEquals([1 : 'cat', 2 : 'dog'], invert(['cat' : 1, 'dog' : 2]))
+        assertEquals(['cat' : 1, 'dog' : 2], invert([1 : 'cat', 2 : 'dog']))
+    }
+
+    @Test(expectedExceptions = UnsupportedOperationException)
+    void testNoninvertible() {
+        invert(['cat' : 1, 'kitten' : 1])
+    }
+
+    @Test
     void testSortStringsCaseInsensitively() {
         assertEquals(
                 ['cd', 'du -h', 'PWD', 'ssh', 'TREE'],

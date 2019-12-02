@@ -24,6 +24,15 @@ class CollectionUtils {
         subsets
     }
 
+    static <T, U> Map<U, T> invert(Map<T, U> map) {
+        if (map.values().toSet().size() < map.size()) {
+            throw new UnsupportedOperationException('To invert map, it must not have any duplicate values.')
+        }
+        map.collectEntries { key, value ->
+            [(value) : key]
+        } as Map<U, T>
+    }
+
     static List<String> sortStringsCaseInsensitively(List<String> strings) {
         strings.sort(false, String.CASE_INSENSITIVE_ORDER)
     }
