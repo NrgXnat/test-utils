@@ -33,6 +33,12 @@ class CollectionUtils {
         } as Map<U, T>
     }
 
+    static <T, U> List<T> preimage(Map<T, U> map, U targetValue) {
+        map.keySet().findAll { key ->
+            map.get(key) == targetValue
+        }
+    }
+
     static List<String> sortStringsCaseInsensitively(List<String> strings) {
         strings.sort(false, String.CASE_INSENSITIVE_ORDER)
     }

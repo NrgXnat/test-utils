@@ -15,6 +15,8 @@ class TimeUtils {
     public static final DateTimeFormatter DICOM_DA_FORMAT = DateTimeFormatter.ofPattern('uuuuMMdd')
     public static final DateTimeFormatter DICOM_TM_FORMAT = tmFormatter()
     public static final DateTimeFormatter MM_DD_YYYY = DateTimeFormatter.ofPattern('MM/dd/uuuu')
+    public static final DateTimeFormatter AMERICAN_DATE = MM_DD_YYYY
+    public static final DateTimeFormatter AMERICAN_DATE_TIME = DateTimeFormatter.ofPattern('MM/dd/uuuu HH:mm:ss')
     public static final DateTimeFormatter UNAMBIGUOUS_DATETIME = DateTimeFormatter.ofPattern('uuuu-MM-dd HH:mm:ss')
     public static final DateTimeFormatter UNAMBIGUOUS_DATE = DateTimeFormatter.ofPattern('uuuu-MM-dd')
     public static final DateTimeFormatter DEFAULT_TIMESTAMP = DateTimeFormatter.ofPattern('uuuuMMdd_HHmmss')
