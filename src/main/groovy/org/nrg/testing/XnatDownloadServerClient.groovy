@@ -2,6 +2,7 @@ package org.nrg.testing
 
 import com.jayway.restassured.RestAssured
 import groovy.util.logging.Log4j
+import org.apache.log4j.Logger
 
 @Log4j
 class XnatDownloadServerClient {
@@ -21,7 +22,7 @@ class XnatDownloadServerClient {
         if (HttpUtils.urlAccessible(asHttps) && RestAssured.given().get(asHttps).statusCode == 200) {
             asHttps
         } else {
-            log.warn("Access to the NRG download site does not appear to be available over the standard URL (${asHttps}). Attempting to use internal URL: ${asHttpWithPort}...")
+            Logger.getLogger(XnatDownloadServerClient).warn("Access to the NRG download site does not appear to be available over the standard URL (${asHttps}). Attempting to use internal URL: ${asHttpWithPort}...")
             if (HttpUtils.urlAccessible(asHttpWithPort)) {
                 asHttpWithPort
             } else {
