@@ -1,6 +1,6 @@
 def groupName = 'org.nrg'
 def artifactName = 'test_utils'
-def buildVersion = '2.4-SNAPSHOT'
+def buildVersion = '2.4'
 
 group groupName
 version buildVersion
