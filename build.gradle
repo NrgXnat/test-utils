@@ -53,6 +53,7 @@ dependencies {
     compile('org.testng:testng')
     compile('com.google.inject:guice')
     compile('org.dcm4che.tool:dcm4che-tool-storescu')
+    compile('org.slf4j:slf4j-log4j12')
 }
 
 test {
