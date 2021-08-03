@@ -1,7 +1,6 @@
 package org.nrg.testing
 
-import net.lingala.zip4j.core.ZipFile
-import net.lingala.zip4j.exception.ZipException
+import net.lingala.zip4j.ZipFile
 import org.apache.commons.codec.digest.DigestUtils
 import org.apache.commons.io.FileUtils
 import org.apache.commons.io.filefilter.TrueFileFilter
@@ -91,6 +90,7 @@ class FileIOUtils {
 
     private static String formatResourceName(String fileName) {
         '/' + StringUtils.stripStart(fileName, '/')
+        StringUtils.prependIfMissing(fileName, '/')
     }
 
 }
