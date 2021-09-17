@@ -35,7 +35,6 @@ dependencyManagement {
 repositories {
     mavenLocal()
     mavenCentral()
-    jcenter()
     maven { url 'https://nrgxnat.jfrog.io/nrgxnat/libs-release' }
     maven { url 'https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot' }
 }
@@ -44,12 +43,12 @@ sourceCompatibility = 1.8
 targetCompatibility = 1.8
 
 dependencies {
-    compile('org.codehaus.groovy:groovy-all')
+    compile(group: 'org.codehaus.groovy', name: 'groovy-all', version: dependencyManagement.importedProperties['vGroovy'], ext: 'pom')
     compile('org.apache.commons:commons-lang3')
     compile('commons-io:commons-io')
     compile('commons-net:commons-net')
     compile('net.lingala.zip4j:zip4j')
-    compile('com.jayway.restassured:rest-assured')
+    compile('io.rest-assured:rest-assured')
     compile('org.testng:testng')
     compile('com.google.inject:guice')
     compile('org.dcm4che.tool:dcm4che-tool-storescu')

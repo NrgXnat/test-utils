@@ -1,8 +1,8 @@
 package org.nrg.testing
 
-import com.jayway.restassured.RestAssured
-import com.jayway.restassured.config.HttpClientConfig
-import com.jayway.restassured.response.Response
+import io.restassured.RestAssured
+import io.restassured.config.HttpClientConfig
+import io.restassured.response.Response
 import org.apache.commons.io.FileUtils
 import org.apache.http.params.CoreConnectionPNames
 

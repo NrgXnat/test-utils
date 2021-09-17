@@ -21,9 +21,9 @@ class TestFileIOUtils {
         final Path temp = Files.createTempDirectory('unit_test_temp')
         final Path simpleArchiveDirectory = temp.resolve('test_zip')
         assertEquals(simpleArchiveDirectory.toString(), FileIOUtils.unzip(temp.toFile(), simpleZip, true).toString())
-        assertEquals('This is a test file', simpleArchiveDirectory.resolve('testfile.txt').text.trim())
+        assertEquals('This is a test file', simpleArchiveDirectory.resolve('testfile.txt').toFile().text.trim())
         assertEquals(temp.toFile(), FileIOUtils.unzip(temp.toFile(), sampleTestDataZip, false))
-        assertEquals('Hello I am a DICOM file [not really]', temp.resolve('test_test_data/study_001.dcm').text.trim())
+        assertEquals('Hello I am a DICOM file [not really]', temp.resolve('test_test_data/study_001.dcm').toFile().text.trim())
     }
 
 }

@@ -1,6 +1,6 @@
 package org.nrg.testing
 
-import com.jayway.restassured.RestAssured
+import io.restassured.RestAssured
 import groovy.util.logging.Log4j
 import org.apache.log4j.Logger
 
