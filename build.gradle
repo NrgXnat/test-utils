@@ -1,19 +1,19 @@
 def groupName = 'org.nrg'
 def artifactName = 'test_utils'
-def buildVersion = '2.5-SNAPSHOT'
+def buildVersion = '2.5'
 
 group groupName
 version buildVersion
 
 apply plugin: 'groovy'
 apply plugin: 'java'
-apply plugin: 'maven'
+apply plugin: 'java-library'
 apply plugin: 'maven-publish'
 apply plugin: 'idea'
 apply plugin: 'eclipse'
 apply plugin: 'io.spring.dependency-management'
 
-def vBom = '3.1-SNAPSHOT'
+def vBom = '3.1'
 
 buildscript {
     repositories {
@@ -43,16 +43,16 @@ sourceCompatibility = 1.8
 targetCompatibility = 1.8
 
 dependencies {
-    compile(group: 'org.codehaus.groovy', name: 'groovy-all', version: dependencyManagement.importedProperties['vGroovy'], ext: 'pom')
-    compile('org.apache.commons:commons-lang3')
-    compile('commons-io:commons-io')
-    compile('commons-net:commons-net')
-    compile('net.lingala.zip4j:zip4j')
-    compile('io.rest-assured:rest-assured')
-    compile('org.testng:testng')
-    compile('com.google.inject:guice')
-    compile('org.dcm4che.tool:dcm4che-tool-storescu')
-    compile('org.slf4j:slf4j-log4j12')
+    api(group: 'org.codehaus.groovy', name: 'groovy-all', version: dependencyManagement.importedProperties['vGroovy'], ext: 'pom')
+    api('org.apache.commons:commons-lang3')
+    api('commons-io:commons-io')
+    api('commons-net:commons-net')
+    api('net.lingala.zip4j:zip4j')
+    api('io.rest-assured:rest-assured')
+    api('org.testng:testng')
+    api('com.google.inject:guice')
+    api('org.dcm4che.tool:dcm4che-tool-storescu')
+    api('org.slf4j:slf4j-log4j12')
 }
 
 test {
