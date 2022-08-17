@@ -44,6 +44,14 @@ class DicomUtils {
         }
     }
 
+    static File composeDicomInstanceToZip(List<DatasetWithFMI> dicomInstances, File zipFile = null) {
+        final DicomZip dicomZip = new DicomZip(zipFile)
+        dicomInstances.each { dicomInstance ->
+            dicomZip.addInstance(dicomInstance)
+        }
+        dicomZip.close()
+    }
+
     private static DatasetWithFMI readDicomFrom(Object input) {
         // noinspection GroovyAssignabilityCheck
         new DicomInputStream(input).withCloseable { dicomStream ->

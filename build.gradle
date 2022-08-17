@@ -55,6 +55,10 @@ dependencies {
     api('org.slf4j:slf4j-log4j12')
 }
 
+java {
+    withSourcesJar()
+}
+
 test {
     useTestNG {}
 }
