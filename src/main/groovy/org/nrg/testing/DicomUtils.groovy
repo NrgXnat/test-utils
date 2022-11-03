@@ -1,5 +1,6 @@
 package org.nrg.testing
 
+import org.dcm4che3.data.Attributes
 import org.dcm4che3.data.DatasetWithFMI
 import org.dcm4che3.io.DicomInputStream
 import org.dcm4che3.io.DicomOutputStream
@@ -50,6 +51,14 @@ class DicomUtils {
             dicomZip.addInstance(dicomInstance)
         }
         dicomZip.close()
+    }
+
+    static DatasetWithFMI clone(DatasetWithFMI dicom) {
+        final Attributes meta = new Attributes()
+        final Attributes dataset = new Attributes()
+        meta.addAll(dicom.fileMetaInformation)
+        dataset.addAll(dicom.dataset)
+        new DatasetWithFMI(meta, dataset)
     }
 
     private static DatasetWithFMI readDicomFrom(Object input) {
