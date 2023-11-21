@@ -63,13 +63,17 @@ class DicomUtils {
 
     static void writeDicomToFile(Attributes fullDicom, File file) {
         new DicomOutputStream(file).withCloseable { dicomStream ->
-            final Attributes mainDataset = new Attributes()
-            mainDataset.addNotSelected(fullDicom, FMI_ELEMENTS)
-            dicomStream.writeDataset(
-                    new Attributes(fullDicom, FMI_ELEMENTS),
-                    mainDataset
-            )
+            writeDicomToDicomOutputStream(dicomStream, fullDicom)
         }
+    }
+
+    static void writeDicomToDicomOutputStream(DicomOutputStream dicomOutputStream, Attributes fullDicom) {
+        final Attributes mainDataset = new Attributes()
+        mainDataset.addNotSelected(fullDicom, FMI_ELEMENTS)
+        dicomOutputStream.writeDataset(
+                new Attributes(fullDicom, FMI_ELEMENTS),
+                mainDataset
+        )
     }
 
     static File composeDicomInstanceToZip(List<Attributes> dicomInstances, File zipFile = null) {

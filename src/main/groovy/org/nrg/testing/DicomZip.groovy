@@ -22,10 +22,14 @@ class DicomZip {
     DicomZip addInstance(Attributes dicomInstance) {
         final ZipEntry zipEntry = new ZipEntry(dicomInstance.getString(Tag.SOPInstanceUID) + '.dcm')
         zipOutputStream.putNextEntry(zipEntry)
-        new DicomOutputStream(
-                zipOutputStream,
-                UID.ExplicitVRLittleEndian
-        ).writeDataset(null, dicomInstance)
+
+        DicomUtils.writeDicomToDicomOutputStream(
+                new DicomOutputStream(
+                        zipOutputStream,
+                        UID.ExplicitVRLittleEndian
+                ),
+                dicomInstance
+        )
         zipOutputStream.closeEntry()
         this
     }
