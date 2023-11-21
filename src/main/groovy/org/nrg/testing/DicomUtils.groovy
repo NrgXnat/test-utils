@@ -1,7 +1,6 @@
 package org.nrg.testing
 
 import org.dcm4che3.data.Attributes
-import org.dcm4che3.data.DatasetWithFMI
 import org.dcm4che3.io.DicomInputStream
 import org.dcm4che3.io.DicomOutputStream
 
@@ -11,6 +10,29 @@ class DicomUtils {
 
     public static final int SMALLEST_DATASET_HEADER = 0x00080000
     public static final String DELIMITER = '\\'
+    public static final int[] FMI_ELEMENTS = [
+            0x00020001,
+            0x00020002,
+            0x00020003,
+            0x00020010,
+            0x00020012,
+            0x00020013,
+            0x00020016,
+            0x00020017,
+            0x00020018,
+            0x00020026,
+            0x00020027,
+            0x00020028,
+            0x00020031,
+            0x00020032,
+            0x00020033,
+            0x00020035,
+            0x00020036,
+            0x00020037,
+            0x00020038,
+            0x00020100,
+            0x00020102
+    ]
 
     static int stringHeaderToHexInt(String header) {
         Integer.parseInt(header.replaceAll('[(), ]', ''), 16)
@@ -25,27 +47,32 @@ class DicomUtils {
         "(${hex.substring(0, 4)},${hex.substring(4)})"
     }
 
-    static DatasetWithFMI readDicom(File file) {
+    static Attributes readDicom(File file) {
         readDicomFrom(file)
     }
 
-    static DatasetWithFMI readDicom(InputStream inputStream) {
+    static Attributes readDicom(InputStream inputStream) {
         readDicomFrom(inputStream)
     }
 
-    static File writeDicomToFile(DatasetWithFMI fullDicom) {
+    static File writeDicomToFile(Attributes fullDicom) {
         final File tempDicomFile = Files.createTempFile('dicom', '.dcm').toFile()
         writeDicomToFile(fullDicom, tempDicomFile)
         tempDicomFile
     }
 
-    static void writeDicomToFile(DatasetWithFMI fullDicom, File file) {
+    static void writeDicomToFile(Attributes fullDicom, File file) {
         new DicomOutputStream(file).withCloseable { dicomStream ->
-            dicomStream.writeDatasetWithFMI(fullDicom)
+            final Attributes mainDataset = new Attributes()
+            mainDataset.addNotSelected(fullDicom, FMI_ELEMENTS)
+            dicomStream.writeDataset(
+                    new Attributes(fullDicom, FMI_ELEMENTS),
+                    mainDataset
+            )
         }
     }
 
-    static File composeDicomInstanceToZip(List<DatasetWithFMI> dicomInstances, File zipFile = null) {
+    static File composeDicomInstanceToZip(List<Attributes> dicomInstances, File zipFile = null) {
         final DicomZip dicomZip = new DicomZip(zipFile)
         dicomInstances.each { dicomInstance ->
             dicomZip.addInstance(dicomInstance)
@@ -53,18 +80,17 @@ class DicomUtils {
         dicomZip.close()
     }
 
-    static DatasetWithFMI clone(DatasetWithFMI dicom) {
-        final Attributes meta = new Attributes()
+    static Attributes clone(Attributes dicom) {
         final Attributes dataset = new Attributes()
-        meta.addAll(dicom.fileMetaInformation)
-        dataset.addAll(dicom.dataset)
-        new DatasetWithFMI(meta, dataset)
+        dataset.addAll(dicom)
+        dataset
     }
 
-    private static DatasetWithFMI readDicomFrom(Object input) {
-        // noinspection GroovyAssignabilityCheck
+    private static Attributes readDicomFrom(Object input) {
         new DicomInputStream(input).withCloseable { dicomStream ->
-            dicomStream.readDatasetWithFMI()
+            final Attributes extracted = dicomStream.readFileMetaInformation()
+            extracted.addAll(dicomStream.readDataset(-1, -1))
+            extracted
         }
     }
 

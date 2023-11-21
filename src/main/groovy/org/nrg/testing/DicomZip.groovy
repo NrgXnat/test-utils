@@ -1,6 +1,6 @@
 package org.nrg.testing
 
-import org.dcm4che3.data.DatasetWithFMI
+import org.dcm4che3.data.Attributes
 import org.dcm4che3.data.Tag
 import org.dcm4che3.data.UID
 import org.dcm4che3.io.DicomOutputStream
@@ -19,13 +19,13 @@ class DicomZip {
         zipOutputStream = new ZipOutputStream(new FileOutputStream(zipFile))
     }
 
-    DicomZip addInstance(DatasetWithFMI dicomInstance) {
-        final ZipEntry zipEntry = new ZipEntry(dicomInstance.dataset.getString(Tag.SOPInstanceUID) + '.dcm')
+    DicomZip addInstance(Attributes dicomInstance) {
+        final ZipEntry zipEntry = new ZipEntry(dicomInstance.getString(Tag.SOPInstanceUID) + '.dcm')
         zipOutputStream.putNextEntry(zipEntry)
         new DicomOutputStream(
                 zipOutputStream,
                 UID.ExplicitVRLittleEndian
-        ).writeDatasetWithFMI(dicomInstance)
+        ).writeDataset(null, dicomInstance)
         zipOutputStream.closeEntry()
         this
     }

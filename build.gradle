@@ -1,6 +1,6 @@
 def groupName = 'org.nrg'
 def artifactName = 'test_utils'
-def buildVersion = '2.6'
+def buildVersion = '2.7-SNAPSHOT'
 
 group groupName
 version buildVersion
@@ -14,7 +14,7 @@ apply plugin: 'idea'
 apply plugin: 'eclipse'
 apply plugin: 'io.spring.dependency-management'
 
-def vBom = '3.2'
+def vBom = '3.3-SNAPSHOT'
 
 buildscript {
     repositories {
